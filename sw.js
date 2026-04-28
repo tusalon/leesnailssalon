@@ -1,22 +1,22 @@
-// sw.js - Service Worker para Hany Dorta Nails Designer
+// sw.js - Service Worker para lees Nails Salon
 
-const CACHE_NAME = 'hanydorta-nails-v1';
+const CACHE_NAME = 'leesnailssalon-v1';
 const urlsToCache = [
-  '/hanydorta-nailsdesigner/',
-  '/hanydorta-nailsdesigner/index.html',
-  '/hanydorta-nailsdesigner/admin.html',
-  '/hanydorta-nailsdesigner/admin-login.html',
-  '/hanydorta-nailsdesigner/setup-wizard.html',
-  '/hanydorta-nailsdesigner/editar-negocio.html',
-  '/hanydorta-nailsdesigner/manifest.json',
-  '/hanydorta-nailsdesigner/icons/icon-72x72.png',
-  '/hanydorta-nailsdesigner/icons/icon-96x96.png',
-  '/hanydorta-nailsdesigner/icons/icon-128x128.png',
-  '/hanydorta-nailsdesigner/icons/icon-144x144.png',
-  '/hanydorta-nailsdesigner/icons/icon-152x152.png',
-  '/hanydorta-nailsdesigner/icons/icon-192x192.png',
-  '/hanydorta-nailsdesigner/icons/icon-384x384.png',
-  '/hanydorta-nailsdesigner/icons/icon-512x512.png'
+  '/leesnailssalon/',
+  '/leesnailssalon/index.html',
+  '/leesnailssalon/admin.html',
+  '/leesnailssalon/admin-login.html',
+  '/leesnailssalon/setup-wizard.html',
+  '/leesnailssalon/editar-negocio.html',
+  '/leesnailssalon/manifest.json',
+  '/leesnailssalon/icons/icon-72x72.png',
+  '/leesnailssalon/icons/icon-96x96.png',
+  '/leesnailssalon/icons/icon-128x128.png',
+  '/leesnailssalon/icons/icon-144x144.png',
+  '/leesnailssalon/icons/icon-152x152.png',
+  '/leesnailssalon/icons/icon-192x192.png',
+  '/leesnailssalon/icons/icon-384x384.png',
+  '/leesnailssalon/icons/icon-512x512.png'
 ];
 
 // ============================================
@@ -108,7 +108,7 @@ self.addEventListener('fetch', event => {
           }
           // Si no hay cache y es imagen, devolver icon por defecto
           if (event.request.url.match(/\.(jpg|jpeg|png|gif|svg|webp)$/)) {
-            return caches.match('/hanydorta-nailsdesigner/icons/icon-192x192.png');
+            return caches.match('/leesnailssalon/icons/icon-192x192.png');
           }
           return new Response('Error de red', { status: 408 });
         });
@@ -138,6 +138,6 @@ self.addEventListener('message', event => {
   }
 });
 
-console.log('✅ Service Worker configurado para Hany Dorta Nails Designer');
+console.log('✅ Service Worker configurado para lees Nails Salon');
 console.log('📦 Cache:', CACHE_NAME);
 console.log('📄 Archivos a cachear:', urlsToCache.length);
